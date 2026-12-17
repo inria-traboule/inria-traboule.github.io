@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team — Traboule Inria Team</title>
+  <meta name="description" content="Membres de l'équipe Traboule — Inria, Centre Inria de Lyon.">
+  <link rel="icon" type="image/png" href="logos/traboule_light.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    /* anti-flash : applique le thème choisi avant le premier rendu. Par défaut sombre */
+    if (localStorage.getItem('traboule-theme') === 'light') {
+      document.documentElement.classList.add('light');
+    }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav container" id="site-nav">
+      <a href="index.html">
+        <img class='brand-logo-header' src="logos/traboule.png" alt="">
+        <img class='brand-logo-header brand-logo-header--light' src="logos/traboule_light.png" alt="">
+        <h1 class="brand-name">TRABOULE</h1>
+        <p class="brand-sub">Inria team-project</p>
+      </a>
+      <input type="checkbox" id="nav-open" class="nav-open">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a class="active" href="team.html">Team</a></li>
+      </ul>
+      <label for="nav-open" class="nav-toggle">
+        <img class="icon icon-burger" src="svg/burger.svg" alt="">
+        <img class="icon icon-close" src="svg/close.svg" alt="">
+      </label>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="Jour">
+      <img class="icon icon-sun" src="svg/sun.svg" alt="">
+      <img class="icon icon-moon" src="svg/moon.svg" alt="">
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Team members</h1>
+    <h2>Permanent members</h2>
+    <ul class="members-grid">
+      <li class="member-card">
+        <img class="member-photo" src="photos/romain_azais.webp " width="96" height="96">
+        <h3 class="member-name"><a href="https://romainazais.github.io/" target="_blank">Romain Azaïs</a></h3>
+        <div class="member-details">
+          <div>Inria Researcher (HDR)</div>
+          <div>Head of TRABOULE</div>
+          <div>romain.azais[at]inria.fr</div>
+        </div>
+      </li>
+      <li class="member-card">
+        <img class="member-photo" src="photos/marc_bourgeois.webp" width="96" height="96">
+        <h3 class="member-name"><a href = "https://www.univ-lyon3.fr/bourgeois-marc" target = "_blank">Marc Bourgeois</a></h3>
+        <div class="member-details">
+          <div>U. Lyon 3 Associate Professor (HDR)</div>
+          <div>marc.bourgeois[at]univ-lyon3.fr</div>
+        </div>
+      </li>
+     <li class="member-card">
+        <img class="member-photo" src="photos/jerome_coville.webp" width="96" height="96">
+        <h3 class="member-name"><a href="https://biosp.mathnum.inrae.fr/homepage-jerome-coville" target="_blank">Jérôme Coville</a></h3>
+        <div class="member-details">
+          <div>INRAE Research Director</div>
+          <div>jerome.coville[at]inrae.fr</div>
+        </div>
+     </li>
+     <li class="member-card">
+        <img class="member-photo" src="logos/traboule.png"  width="96" height="96">
+        <h3 class="member-name">Lauretta Lauret</h3>
+        <div class="member-details">
+          <div>Team Assistant</div>
+          <div>lauretta.lauret[at]inria.fr</div>
+        </div>
+      </li>
+      <li class="member-card">
+        <img class="member-photo" src="photos/clement_marteau.webp" width="96" height="96">
+        <h3 class="member-name"><a href="http://math.univ-lyon1.fr/~marteau/" target="_blank">Clément Marteau</a></h3>
+        <div class="member-details">
+          <div>U. Lyon 1 Professor</div>
+          <div>marteau[at]math.univ-lyon1.fr</div>
+        </div>
+      </li>
+     <li class="member-card">
+        <img class="member-photo" src="logos/traboule.png" width="96" height="96">
+        <h3 class="member-name"><a href="http://math.univ-lyon1.fr/homes-www/mercadier/" target="_blank">Cécile Mercadier</a></h3>
+        <div class="member-details">
+          <div>U. Lyon 1 Associate Professor (HDR)</div>
+          <div>mercadier[at]math.univ-lyon1.fr</div>
+        </div>
+     </li>
+      <li class="member-card">
+        <img class="member-photo" src="logos/traboule.png" width="96" height="96">
+        <h3 class="member-name"><a href = "https://www.univ-lyon3.fr/florence-nussbaum" target="_blank">Florence Nussbaum</a></h3>
+        <div class="member-details">
+          <div>U. Lyon 3 Associate Professor</div>
+          <div>florence.nussbaum[at]univ-lyon3.fr</div>
+        </div>
+      </li>
+      <li class="member-card">
+        <img class="member-photo" src="photos/florian_patout.webp"  width="96" height="96">
+        <h3 class="member-name"><a href = "https://biosp.mathnum.inrae.fr/homepage-florian-patout" target = "_blank">Florian Patout</a></h3>
+        <div class="member-details">
+          <div>INRAE Researcher</div>
+          <div>florian.patout[at]inrae.fr</div>
+        </div>
+      </li>
+    </ul>
+
+    <h2>Non-permanent members</h2>
+    <ul class="members-grid">
+        <li class="member-card">
+        <img class="member-photo" src="logos/traboule.png"  width="96" height="96">
+        <h3 class="member-name">Juliette Brendlé-Nicolas</h3>
+        <div class="member-details">
+          <div>U. Lyon 1 PhD Student</div>
+          <div>juliette.brendle--nicolas@univ-lyon1.fr</div>
+        </div>
+      </li>
+        <li class="member-card">
+        <img class="member-photo" src="logos/traboule.png"  width="96" height="96">
+        <h3 class="member-name">Albane Brignon</h3>
+        <div class="member-details">
+          <div>U. Lyon 1 PhD Student</div>
+          <div>albane.bignon[at]univ-lyon1.fr</div>
+        </div>
+      </li>
+      <li class="member-card">
+        <img class="member-photo" src="logos/traboule.png"  width="96" height="96">
+        <h3 class="member-name">Hugo Dumonteil</h3>
+        <div class="member-details">
+          <div>U. Lyon 3 PhD Student</div>
+          <div>hugo.dumonteil@univ-lyon1.fr</div>
+        </div>
+      </li>
+      <li class="member-card">
+        <img class="member-photo" src="photos/adrien_marion.webp"  width="96" height="96">
+        <h3 class="member-name">Adrien Marion</h3>
+        <div class="member-details">
+          <div>Inria PhD Student</div>
+          <div>adrien.marion[at]inria.fr</div>
+        </div>
+      </li>
+      <li class="member-card">
+        <img class="member-photo" src="photos/henri_pechoux.webp"  width="96" height="96">
+        <h3 class="member-name">Henri Péchoux</h3>
+        <div class="member-details">
+          <div>Inria PhD Student</div>
+          <div>henri.pechoux[at]inria.fr</div>
+        </div>
+      </li>
+    </ul>
+  </main>
+
+      <section class="logo-strip">
+    <ul class="logo-grid">
+      <li>
+        <a href="https://www.inria.fr/fr/centre-inria-de-lyon" target="_blank">
+          <img src="logos/inria.png" alt="Inria — Centre Inria de Lyon">
+        </a>
+      </li>
+      <li class="logo-pair">
+        <a href="https://www.univ-lyon1.fr/recherche" target="_blank">
+          <img src="logos/lyon1universite.png" alt="Université Claude Bernard Lyon 1 — Recherche">
+        </a>
+        <a href="https://math.univ-lyon1.fr/icj/" target="_blank">
+          <img src="logos/icj.png" alt="ICJ — Institut Camille Jordan">
+        </a>
+      </li>
+      <li class="logo-pair">
+        <a href="https://www.univ-lyon3.fr" target="_blank">
+          <img src="logos/universitelyon3.png" alt="Université Jean Moulin Lyon 3">
+        </a>
+        <a href="https://umr5600.cnrs.fr/en/homepage/" target="_blank">
+          <img src="logos/evs.png" alt="EVS — UMR 5600, Environnement Ville Société">
+        </a>
+      </li>
+      <li class="logo-pair">
+        <a href="https://www.inrae.fr/" target="_blank">
+          <img src="logos/inrae.png" alt="INRAE — Institut national de recherche pour l'agriculture, l'alimentation et l'environnement">
+        </a>
+        <a href="https://biosp.mathnum.inrae.fr/" target="_blank">
+          <img src="logos/biosp.png" alt="BioSP — Biostatistique et Processus Spatiaux">
+        </a>
+      </li>
+    </ul>
+    </section>
+  <footer class="site-footer">
+    <div class="footer-bar">
+      <div class="container footer-inner">
+      <span>© 2026 TRABOULE Inria team-project</span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/theme.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traboule team</title>
+  <meta name="description" content="Site de l'équipe Traboule — Inria, Centre Inria de Lyon.">
+  <link rel="icon" type="image/png" href="logos/traboule_light.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <script>
+    /* anti-flash : applique le thème choisi avant le premier rendu. Par défaut sombre */
+    if (localStorage.getItem('traboule-theme') === 'light') {
+      document.documentElement.classList.add('light');
+    }
+  </script>
+  <script>
+    /* anti-flash : applique la langue choisie avant le premier rendu sinon la langue du navigateur. Par défaut : anglais (le reste du site est en anglais) */
+    var lg = localStorage.getItem('traboule-lang') ||
+             ((navigator.language || '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+    if (lg !== 'fr' && lg !== 'en') lg = 'en';
+    document.documentElement.dataset.lang = lg;
+    document.documentElement.lang = lg;
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav container" id="site-nav">
+      <a href="index.html">
+        <img class='brand-logo-header' src="logos/traboule.png" alt="">
+        <img class='brand-logo-header brand-logo-header--light' src="logos/traboule_light.png" alt="">
+        <h1 class="brand-name">TRABOULE</h1>
+        <p class="brand-sub">Inria team-project</p>
+      </a>
+      <input type="checkbox" id="nav-open" class="nav-open">
+      <ul class="nav-links" id="nav-links">
+        <li><a class="active" href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="team.html">Team</a></li>
+      </ul>
+      <label for="nav-open" class="nav-toggle">
+        <img class="icon icon-burger" src="svg/burger.svg" alt="">
+        <img class="icon icon-close" src="svg/close.svg" alt="">
+      </label>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="Jour">
+      <img class="icon icon-sun" src="svg/sun.svg" alt="">
+      <img class="icon icon-moon" src="svg/moon.svg" alt="">
+      </button>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="bloc">
+      <div class="pres-head">
+      <h1 class="lang-block" lang="fr">Présentation</h1>
+      <h1 class="lang-block" lang="en">Presentation</h1>
+      <button id="lang-toggle" class="lang-toggle" type="button" title="English" aria-label="Switch language / Changer de langue">
+        <span class="lg lg-fr">FR</span><span class="lg-sep">/</span><span class="lg lg-en">EN</span>
+      </button>
+      </div>  
+      <div class="lang-block" lang="fr">
+      <p>
+        TRABOULE est une équipe-projet du Centre de Recherche Inria de Lyon, commune avec les universités Lyon 1 et Lyon 3 et INRAE, qui réunit mathématicien·nes et géographes. Son objectif est de comprendre comment les trajectoires individuelles et collectives (mobilités quotidiennes, parcours résidentiels, déplacements d'espèces, propagation d'épidémies) transforment les espaces urbains et périurbains, et comment ces espaces et les politiques publiques les influencent en retour. Pour cela, l'équipe développe des modèles mathématiques, des méthodes statistiques et des outils numériques, nourris par les questions et les données de la géographie.
+      </p>
+      <p>
+        Comme les passages lyonnais dont elle porte le nom, TRABOULE cherche à ouvrir des chemins entre les mondes des mathématiques et de la géographie.
+      </p>
+      </div>
+      <div class="lang-block" lang="en">
+          <p>TRABOULE is a team of the Inria Lyon Research Centre, joint with the universities Lyon 1 and Lyon 3 and INRAE, that brings together mathematicians and geographers. Its goal is to understand how individual and collective trajectories (daily mobility, residential paths, species movements, the spread of epidemics) transform urban and peri-urban spaces, and how these spaces and public policies shape them in turn. To this end, the team develops mathematical models, statistical methods and digital tools, driven by geographical questions and data.</p>
+      <p>
+        Like the Lyon passageways it is named after, TRABOULE seeks to open paths between the worlds of mathematics and of geography.
+      </p>
+      </div>
+    </section>
+    <section class="bloc">
+      <h1 class="lang-block" lang="fr"> Où nous trouver ?</h1>
+      <h1 class="lang-block" lang="en">Where to find us?</h1>
+      <address class="lang-block" lang="fr">
+        <span>Équipe-projet Inria TRABOULE </span>
+        <span>Centre de Recherche Inria de Lyon</span>
+        <span>56 Boulevard Niels Bohr</span>
+        <span>69603 Villeurbanne</span>
+      </address>
+      <address class="lang-block" lang="en">
+        <span>TRABOULE Inria team-project</span>
+        <span>Inria Lyon Research Centre</span>
+        <span>56 Boulevard Niels Bohr</span>
+        <span>69603 Villeurbanne</span>
+      </address>
+      <div id="map" class="map"></div>
+    </section>
+  </main>
+
+  <section class="logo-strip">
+    <ul class="logo-grid">
+      <li>
+        <a href="https://www.inria.fr/fr/centre-inria-de-lyon" target="_blank">
+          <img src="logos/inria.png" alt="Inria — Centre Inria de Lyon">
+        </a>
+      </li>
+      <li class="logo-pair">
+        <a href="https://www.univ-lyon1.fr/recherche" target="_blank">
+          <img src="logos/lyon1universite.png" alt="Université Claude Bernard Lyon 1 — Recherche">
+        </a>
+        <a href="https://math.univ-lyon1.fr/icj/" target="_blank">
+          <img src="logos/icj.png" alt="ICJ — Institut Camille Jordan">
+        </a>
+      </li>
+      <li class="logo-pair">
+        <a href="https://www.univ-lyon3.fr" target="_blank">
+          <img src="logos/universitelyon3.png" alt="Université Jean Moulin Lyon 3">
+        </a>
+        <a href="https://umr5600.cnrs.fr/en/homepage/" target="_blank">
+          <img src="logos/evs.png" alt="EVS — UMR 5600, Environnement Ville Société">
+        </a>
+      </li>
+      <li class="logo-pair">
+        <a href="https://www.inrae.fr/" target="_blank">
+          <img src="logos/inrae.png" alt="INRAE — Institut national de recherche pour l'agriculture, l'alimentation et l'environnement">
+        </a>
+        <a href="https://biosp.mathnum.inrae.fr/" target="_blank">
+          <img src="logos/biosp.png" alt="BioSP — Biostatistique et Processus Spatiaux">
+        </a>
+      </li>
+    </ul>
+    </section>
+  <footer class="site-footer">
+    <div class="footer-bar">
+      <div class="container footer-inner">
+      <span>© 2026 TRABOULE Inria team-project</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/theme.js" defer></script>
+  <script>
+    /*  Bouton de langue FR/EN */
+    (function () {
+      'use strict';
+      var KEY = 'traboule-lang';
+      var btn = document.getElementById('lang-toggle');
+      var root = document.documentElement;
+
+      function apply(lang) {
+        root.dataset.lang = lang;
+        root.lang = lang;
+        if (btn) btn.title = lang === 'fr' ? 'English' : 'Français';
+        /* notifie les autres scripts (ex. popup de la carte Leaflet) du changement de langue */
+        document.dispatchEvent(new CustomEvent('traboule:lang', { detail: lang }));
+      }
+
+      function langFromBrowser() {
+        var l = (navigator.language || '').toLowerCase();
+        return l.indexOf('fr') === 0 ? 'fr' : 'en';
+      }
+
+      /* langue courante : localStorage, sinon le navigateur */
+      function current() {
+        var v = localStorage.getItem(KEY) || langFromBrowser();
+        return (v === 'fr' || v === 'en') ? v : 'en';
+      }
+
+      function sync() {
+        apply(current());
+      }
+      apply(current());
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = root.dataset.lang === 'fr' ? 'en' : 'fr';
+          apply(next);
+          localStorage.setItem(KEY, next);
+        });
+      }
+
+      /* un onglet qui redevient visible / reçoit le focus est resynchronisé */
+      window.addEventListener('storage', function (e) {
+        if (e.key === KEY || e.key === null) sync();
+      });
+      window.addEventListener('focus', sync);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) sync();
+      });
+      window.addEventListener('pageshow', sync);
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    /* Carte Leaflet du campus de la Doua (section "nous trouver") */
+    (function () {
+      var el = document.getElementById('map');
+      if (!el || typeof L === 'undefined') return;
+      var INRIA_LYON = [45.786225, 4.879748];
+      var map = L.map('map').setView(INRIA_LYON, 15);
+      /* Leaflet ne suit pas le redimensionnement du conteneur : on recalcule */
+      window.addEventListener('resize', function () { map.invalidateSize(); });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'
+      }).addTo(map);
+      /* popup du marqueur traduit selon la langue courante (html[data-lang]) */
+      var POPUPS = {
+        fr: 'Équipe-projet Inria TRABOULE',
+        en: 'TRABOULE Inria team-project'
+      };
+      var lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'fr';
+      var marker = L.marker(INRIA_LYON).addTo(map).bindPopup(POPUPS[lang]);
+      document.addEventListener('traboule:lang', function (e) {
+        marker.setPopupContent(POPUPS[e.detail] || POPUPS.en);
+      });
+    })();
+  </script>
+</body>
+</html>

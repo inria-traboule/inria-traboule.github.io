@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research — Traboule Inria Team</title>
+  <meta name="description" content="Scientific publications of the Traboule team, referenced on HAL Science.">
+  <link rel="icon" type="image/png" href="logos/traboule_light.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    /* anti-flash : applique le thème choisi avant le premier rendu. Par défaut sombre */
+    if (localStorage.getItem('traboule-theme') === 'light') {
+      document.documentElement.classList.add('light');
+    }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="nav container" id="site-nav">
+      <a href="index.html">
+        <img class='brand-logo-header' src="logos/traboule.png" alt="">
+        <img class='brand-logo-header brand-logo-header--light' src="logos/traboule_light.png" alt="">
+        <h1 class="brand-name">TRABOULE</h1>
+        <p class="brand-sub">Inria team-project</p>
+      </a>
+      <input type="checkbox" id="nav-open" class="nav-open">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="research.html">Research</a></li>
+        <li><a href="team.html">Team</a></li>
+      </ul>
+      <label for="nav-open" class="nav-toggle">
+        <img class="icon icon-burger" src="svg/burger.svg" alt="">
+        <img class="icon icon-close" src="svg/close.svg" alt="">
+      </label>
+      <button id="theme-toggle" class="theme-toggle" type="button" title="Light">
+      <img class="icon icon-sun" src="svg/sun.svg" alt="">
+      <img class="icon icon-moon" src="svg/moon.svg" alt="">
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="bloc">
+     <h1>Research</h1>
+      <h2>Research axis 1: Geographical determinants of human health</h2>
+      <p>Health is also a matter of geography. We study how space, environment and living conditions shape the emergence and spread of disease. Our epidemic models work at an intermediate scale, fine enough to reflect individual variability and simple enough to be analysed mathematically. We also investigate emerging health risks, from exposure to persistent pollutants such as PFAS to the unintended effects of urban greening.</p>
+      <h2>Research axis 2: Socio-territorial mobility at the local scale</h2>
+      <p>Cities are shaped by those who live in them and move through them, humans and animals alike. We model how households find a place to live and how housing policies affect their choices. We reconstruct daily urban mobility from simple counting data, a privacy-friendly alternative to mobile phone tracking. We also study how animals move through urban and peri-urban landscapes, to help preserve the ecological networks they depend on.</p>
+      <h2>Research axis 3: Mathematical developments for geographical analysis</h2>
+      <p>Geographical questions call for new mathematics. We design stochastic algorithms to decide where nature-based solutions should be placed in a city, and statistical methods to identify urban centres, extract structure from high-dimensional data and account for extreme events. We also analyse non-local equations, which describe long-range movements and interactions. These theoretical advances support the models developed across the team.</p>
+    </section>
+    <section class="bloc">  
+      <h1>List of publications</h1>
+      <a class="button" href="https://hal.science/search/index/q/*/structId_i/1919670" target="_blank">
+        View on HAL Science
+      </a>
+      <p id="pub-status" class="pub-status">Loading...</p>
+      <ol id="pub-list" class="pub-list"></ol>
+    </section>
+  </main>
+
+  <section class="logo-strip">
+    <ul class="logo-grid">
+      <li>
+        <a href="https://www.inria.fr/fr/centre-inria-de-lyon" target="_blank">
+          <img src="logos/inria.png" alt="Inria — Centre Inria de Lyon">
+        </a>
+      </li>
+      <li class="logo-pair">
+        <a href="https://www.univ-lyon1.fr/recherche" target="_blank">
+          <img src="logos/lyon1universite.png" alt="Université Claude Bernard Lyon 1 — Recherche">
+        </a>
+        <a href="https://math.univ-lyon1.fr/icj/" target="_blank">
+          <img src="logos/icj.png" alt="ICJ — Institut Camille Jordan">
+        </a>
+      </li>
+      <li class="logo-pair">
+        <a href="https://www.univ-lyon3.fr" target="_blank">
+          <img src="logos/universitelyon3.png" alt="Université Jean Moulin Lyon 3">
+        </a>
+        <a href="https://umr5600.cnrs.fr/en/homepage/" target="_blank">
+          <img src="logos/evs.png" alt="EVS — UMR 5600, Environnement Ville Société">
+        </a>
+      </li>
+      <li class="logo-pair">
+        <a href="https://www.inrae.fr/" target="_blank">
+          <img src="logos/inrae.png" alt="INRAE — Institut national de recherche pour l'agriculture, l'alimentation et l'environnement">
+        </a>
+        <a href="https://biosp.mathnum.inrae.fr/" target="_blank">
+          <img src="logos/biosp.png" alt="BioSP — Biostatistique et Processus Spatiaux">
+        </a>
+      </li>
+    </ul>
+    </section>
+  <footer class="site-footer">
+    <div class="footer-bar">
+      <div class="container footer-inner">
+      <span>© 2026 TRABOULE Inria team-project</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+/* ========================================================
+   Publications HAL :
+   récupère les publications de l'équipe via l'API publique de HAL
+   (api.archives-ouvertes.fr) et les affiche dans #pub-list.
+   ================================================================ */
+(function () {
+  'use strict';
+  var API_URL =
+    'https://api.archives-ouvertes.fr/search/' +
+    '?q=structId_i:1919670' +          // publications de TRABOULE
+    '&wt=json' +
+    '&rows=100' +
+    '&sort=producedDate_s%20desc' +       // plus récentes d'abord
+    '&fl=halId_s,title_s,authFullName_s,producedDate_s,docType_s,uri_s,journalTitle_s';
+
+  var DOC_TYPES = {
+    ART: 'Article',
+    COMM: 'Communication',
+    POSTER: 'Poster',
+    COUV: 'Book chapter',
+    THESE: 'Thesis',
+    UNDEFINED: 'Document'
+  };
+
+  var list = document.getElementById('pub-list');
+  var status = document.getElementById('pub-status');
+  if (!list || !status) return;
+
+  fetch(API_URL)
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      var docs = (data.response && data.response.docs) || [];
+      status.textContent = '';
+      docs.forEach(function (doc) {
+        list.appendChild(renderPub(doc));
+      });
+    })
+    .catch(function () {
+      status.textContent =
+        'HAL Science is temporarily unreachable — use the "View on HAL Science" button above.';
+      status.classList.add('pub-error');
+    });
+
+  function renderPub(doc) {
+    var li = document.createElement('li');
+    li.className = 'pub-item';
+
+    var badge = document.createElement('span');
+    badge.className = 'pub-type';
+    badge.textContent = DOC_TYPES[doc.docType_s] || doc.docType_s || 'Document';
+
+    var title = document.createElement('a');
+    title.className = 'pub-title';
+    title.href = doc.uri_s || (doc.halId_s ? 'https://hal.science/' + doc.halId_s : '#');
+    title.target = '_blank';
+    title.textContent = first(doc.title_s) || 'Untitled';
+
+    var meta = document.createElement('p');
+    meta.className = 'pub-meta';
+    meta.textContent = [formatAuthors(doc.authFullName_s), yearOf(doc.producedDate_s)]
+      .filter(Boolean)
+      .join(' · ');
+
+    li.appendChild(badge);
+    li.appendChild(title);
+
+    var journalTitle = first(doc.journalTitle_s);
+    if (journalTitle) {
+      var journal = document.createElement('p');
+      journal.className = 'pub-meta pub-journal';
+      journal.textContent = journalTitle;
+      li.appendChild(journal);
+    }
+
+    li.appendChild(meta);
+    return li;
+  }
+
+  function first(value) {
+    return Array.isArray(value) ? value[0] : value;
+  }
+
+  function yearOf(date) {
+    return date ? String(date).slice(0, 4) : '';
+  }
+
+  function formatAuthors(authors) {
+    if (!Array.isArray(authors) || authors.length === 0) return '';
+    if (authors.length <= 4) return authors.join(', ');
+    return authors.slice(0, 4).join(', ') + ' et al.';
+  }
+})();
+  </script>
+  <script src="assets/theme.js" defer></script>
+</body>
+</html>
